@@ -1,0 +1,294 @@
+/*
+ * Styles for the fire-and-forget mind map. Uses the site colour tokens for
+ * surfaces and text; each box takes its group colour from --k.
+ */
+
+.figure {
+  margin: 1.5rem 0;
+}
+
+.map {
+  position: relative;
+  height: min(74vh, 720px);
+  min-height: 420px;
+  overflow: hidden;
+  border: 1px solid #d0d7de;
+  border-radius: 12px;
+  background-color: var(--surface-raised, #ffffff);
+  background-image: radial-gradient(#d0d7de 1px, transparent 1px);
+  background-size: 22px 22px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.mapDragging {
+  cursor: grabbing;
+}
+
+.canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.edges {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.edge {
+  fill: none;
+  stroke: #c3ccd6;
+  stroke-width: 1.6;
+}
+
+.edgeHot {
+  stroke: var(--link-color, #087da8);
+  stroke-width: 2.2;
+}
+
+.edgeLabel {
+  font: 500 11px ui-monospace, Menlo, monospace;
+  fill: var(--link-color, #087da8);
+  paint-order: stroke;
+  stroke: var(--surface-raised, #ffffff);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.edgeLabelShow {
+  opacity: 1;
+}
+
+.clusterLabel {
+  position: absolute;
+  font: 600 11px ui-monospace, Menlo, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+
+.node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 176px;
+  padding: 7px 10px 8px;
+  border: 1.5px solid var(--k);
+  border-radius: 9px;
+  background: var(--surface-raised, #ffffff);
+  color: var(--text-primary, #10233d);
+  text-align: left;
+  font: 600 13px/1.3 system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+  touch-action: none;
+  transition: opacity 0.2s;
+}
+
+.node:focus-visible {
+  outline: 2px solid var(--link-color, #087da8);
+  outline-offset: 2px;
+}
+
+.kind {
+  display: block;
+  margin-bottom: 2px;
+  font: 600 9.5px ui-monospace, Menlo, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--k);
+}
+
+.nodeCore {
+  width: 200px;
+  padding: 12px;
+  background: var(--k);
+  color: #ffffff;
+  text-align: center;
+  font-size: 16px;
+}
+
+.nodeDragging {
+  z-index: 2;
+  cursor: grabbing;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 20%);
+}
+
+.dimmed {
+  opacity: 0.18;
+}
+
+.controls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.controls button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #d0d7de;
+  border-radius: 10px;
+  background: var(--surface-raised, #ffffff);
+  color: var(--text-primary, #10233d);
+  font: 600 18px system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+}
+
+.controls .textButton {
+  font: 600 10.5px ui-monospace, Menlo, monospace;
+  text-transform: uppercase;
+}
+
+.legend {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  max-width: min(240px, calc(100% - 80px));
+  border: 1px solid #d0d7de;
+  border-radius: 10px;
+  background: var(--surface-raised, #ffffff);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+  cursor: auto;
+}
+
+.legend summary {
+  padding: 8px 12px;
+  font: 600 11px ui-monospace, Menlo, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted, #47617e);
+  cursor: pointer;
+}
+
+.legend ul {
+  margin: 0;
+  padding: 0 12px 10px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-primary, #10233d);
+}
+
+.legend li::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 3px;
+  background: var(--k);
+  vertical-align: -1px;
+}
+
+.hint {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 3;
+  max-width: calc(100% - 20px);
+  margin: 0;
+  padding: 4px 8px;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  background: var(--surface-raised, #ffffff);
+  color: var(--text-muted, #47617e);
+  font: 11px ui-monospace, Menlo, monospace;
+  pointer-events: none;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgb(10 14 22 / 55%);
+}
+
+.modal {
+  position: relative;
+  width: min(760px, 100%);
+  max-height: min(88vh, 900px);
+  overflow-y: auto;
+  padding: 24px max(20px, 4vw) 28px;
+  border-radius: 14px;
+  background: var(--surface-raised, #ffffff);
+  color: var(--text-primary, #10233d);
+  box-shadow: 0 20px 60px rgb(0 0 0 / 35%);
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+
+.modal p {
+  margin: 0 0 12px;
+}
+
+.close {
+  position: sticky;
+  top: 0;
+  float: right;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #d0d7de;
+  border-radius: 50%;
+  background: var(--surface, #f5f8f7);
+  color: var(--text-primary, #10233d);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--k);
+  border-radius: 999px;
+  color: var(--k);
+  font: 600 0.72rem ui-monospace, Menlo, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.modalTitle {
+  margin: 10px 48px 12px 0;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.modalLabel {
+  font: 600 0.72rem ui-monospace, Menlo, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-muted, #47617e);
+}
+
+.quote {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--k);
+  border-radius: 0 6px 6px 0;
+  background: var(--surface, #f5f8f7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node {
+    transition: none;
+  }
+}

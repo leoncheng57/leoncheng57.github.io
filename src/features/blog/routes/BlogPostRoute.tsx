@@ -13,6 +13,7 @@ import WaitingModesSimulator from '../components/WaitingModesSimulator'
 import MobileScreenshotPair from '../components/MobileScreenshotPair'
 import PathsToSuccessAnimation from '../components/PathsToSuccessAnimation'
 import DesignCanvas from '../components/DesignCanvas'
+import FireAndForgetMap, { QuickVerdictSketch } from '../components/FireAndForgetMap'
 import FontSizeControls from '../../../components/markdown/FontSizeControls'
 import MarkdownArticle from '../../../components/markdown/MarkdownArticle'
 import { getBlogPostBySlug } from '../content'
@@ -38,6 +39,8 @@ const BLOG_EMBEDS = {
   'mobile-screenshot-pair': (alt: string) => <MobileScreenshotPair ariaLabel={alt} />,
   'paths-to-success-animation': (alt: string) => <PathsToSuccessAnimation ariaLabel={alt} />,
   'before-after-design-canvas': (alt: string) => <DesignCanvas ariaLabel={alt} />,
+  'fire-and-forget-map': (alt: string) => <FireAndForgetMap ariaLabel={alt} />,
+  'quick-verdict-sketch': (alt: string) => <QuickVerdictSketch ariaLabel={alt} />,
   ...Object.fromEntries(
     Object.entries(HEDWIG_COMPACT_EMBEDS).map(([name, toolId]) => [
       name,
