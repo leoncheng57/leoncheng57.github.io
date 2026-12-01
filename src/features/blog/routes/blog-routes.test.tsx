@@ -54,9 +54,9 @@ describe('blog routes', () => {
     ).toHaveAttribute('href', '/blog/building-hedwig-ai-tooling-hub')
     expect(
       screen.getByRole('link', {
-        name: /Agent Skills/i,
+        name: /Plan by Picture/i,
       })
-    ).toHaveAttribute('href', 'https://leoncheng.dev/agent-skills/')
+    ).toHaveAttribute('href', '/blog/before-and-after-design-canvases')
   })
 
   it('renders the blog index route', () => {
