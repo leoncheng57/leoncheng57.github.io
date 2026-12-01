@@ -12,6 +12,7 @@ import type { HedwigToolId } from '../components/HedwigToolsSimulation'
 import WaitingModesSimulator from '../components/WaitingModesSimulator'
 import MobileScreenshotPair from '../components/MobileScreenshotPair'
 import PathsToSuccessAnimation from '../components/PathsToSuccessAnimation'
+import DesignCanvas from '../components/DesignCanvas'
 import FireAndForgetMap, { QuickVerdictSketch } from '../components/FireAndForgetMap'
 import FontSizeControls from '../../../components/markdown/FontSizeControls'
 import MarkdownArticle from '../../../components/markdown/MarkdownArticle'
@@ -37,6 +38,7 @@ const BLOG_EMBEDS = {
   'waiting-modes-simulator': (alt: string) => <WaitingModesSimulator ariaLabel={alt} />,
   'mobile-screenshot-pair': (alt: string) => <MobileScreenshotPair ariaLabel={alt} />,
   'paths-to-success-animation': (alt: string) => <PathsToSuccessAnimation ariaLabel={alt} />,
+  'before-after-design-canvas': (alt: string) => <DesignCanvas ariaLabel={alt} />,
   'fire-and-forget-map': (alt: string) => <FireAndForgetMap ariaLabel={alt} />,
   'quick-verdict-sketch': (alt: string) => <QuickVerdictSketch ariaLabel={alt} />,
   ...Object.fromEntries(

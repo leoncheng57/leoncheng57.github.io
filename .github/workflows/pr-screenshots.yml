@@ -12,10 +12,12 @@ permissions:
   contents: write
   pull-requests: write
 
-# Writes into the same previews/pr-<number>/ folder as the PR preview deploy,
-# so it must share that PR's concurrency group and never force-push.
+# Writes only previews/pr-<number>/screenshots/, which the PR preview deploy
+# excludes from its clean step. It has its own per-PR group: sharing one with
+# the preview let an `edited` run here cancel a queued preview deploy, since
+# GitHub keeps only one pending run per group. Never force-push.
 concurrency:
-  group: gh-pages-pr-${{ github.event.pull_request.number }}
+  group: gh-pages-pr-${{ github.event.pull_request.number }}-screenshots
   cancel-in-progress: false
 
 jobs:

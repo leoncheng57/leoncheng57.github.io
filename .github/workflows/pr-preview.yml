@@ -12,11 +12,13 @@ permissions:
   contents: write
   pull-requests: write
 
-# Shares a per-PR group with the PR screenshots workflow, since both write to
-# previews/pr-<number>/. Production and other PRs use separate groups and rely
-# on non-force pushes with retries.
+# Own per-PR group, separate from PR screenshots. GitHub keeps only one pending
+# run per group, so a shared group let a description edit (which re-runs
+# screenshots) cancel a queued preview deploy. The two write to separate
+# folders (this deploy's clean step excludes screenshots/**), and every
+# gh-pages writer relies on non-force pushes with retries.
 concurrency:
-  group: gh-pages-pr-${{ github.event.pull_request.number }}
+  group: gh-pages-pr-${{ github.event.pull_request.number }}-preview
   cancel-in-progress: false
 
 jobs:
