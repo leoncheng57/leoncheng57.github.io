@@ -1,6 +1,6 @@
 ---
-title: "Plan by Picture: Before/After Design Canvases for Code Changes"
-description: "A free Claude skill that turns a code or tooling change plan into a Before, After, and Mechanism canvas you can read in ten seconds and comment on."
+title: "Sharing a Skill: Before and After Artboards for Planning"
+description: "A zoomable canvas, not an article: how I review agent plans as before and after boards, plus the Claude skill to make your own."
 publishedAt: "2026-12-01"
 tags:
   - AI
@@ -8,7 +8,7 @@ tags:
   - developer-tools
 ---
 
-# Plan by Picture: Before/After Design Canvases for Code Changes
+# Sharing a Skill: Before and After Artboards for Planning
 
 When I plan a change with an AI agent, the plan usually comes back as prose. It is all correct, and I still can't see the difference. So I ask for a picture instead: the same screens before and after, side by side, plus the one new part that makes the difference.
 
@@ -18,7 +18,7 @@ This post is that picture. Drag around the canvas below, zoom into any frame, or
 
 ## Get the skill
 
-[Download before-and-after-code-planning-claude-design.zip](/blog/before-after-design-canvases/before-and-after-code-planning-claude-design.zip) (about 30 KB). It has `SKILL.md` and the example canvas above under `templates/example-canvas/`.
+[Download before-and-after-code-planning-claude-design.zip](/blog/before-after-design-canvases/before-and-after-code-planning-claude-design.zip) (about 30 KB). It has `SKILL.md` and the example canvas above under `templates/example-canvas/`. MIT licensed: use it, change it, share it.
 
 - **Claude.ai:** go to Settings → Capabilities → Skills, upload the zip, and turn it on.
 - **Claude Code:** unzip it into `~/.claude/skills/`.

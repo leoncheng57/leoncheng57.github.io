@@ -49,7 +49,7 @@ export default function CanvasNote({ note }: { note: NoteId }): ReactElement {
             <a className={styles.download} href={publicAssetUrl(SKILL_ZIP)} download>
               Download before-and-after-code-planning-claude-design.zip
             </a>
-            <p>About 30 KB: <code>SKILL.md</code> plus this example canvas under <code>templates/example-canvas/</code>.</p>
+            <p>About 30 KB: <code>SKILL.md</code> plus this example canvas under <code>templates/example-canvas/</code>. MIT licensed.</p>
             <ul>
               <li><b>Claude.ai:</b> Settings → Capabilities → Skills, upload the zip, turn it on. Design canvases live here.</li>
               <li><b>Claude Code:</b> unzip into <code>~/.claude/skills/</code>.</li>
