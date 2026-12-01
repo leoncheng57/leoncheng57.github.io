@@ -25,13 +25,13 @@ export interface MapNode {
 
 export type MapEdge = [from: string, to: string, label: string]
 
-export const CANVAS = { width: 1200, height: 760 }
+export const CANVAS = { width: 1200, height: 740 }
 
 export const CLUSTERS: Record<ClusterId, Cluster> = {
   core: { name: 'Thesis', color: '#10233d', label: null },
-  scope: { name: 'Scoping', color: '#2f5bd3', label: { x: 70, y: 40 } },
-  loop: { name: 'To-do lists & notifications', color: '#0f8a7a', label: { x: 780, y: 170 } },
-  input: { name: 'Input side', color: '#a07a00', label: { x: 60, y: 405 } },
+  scope: { name: 'Scoping', color: '#2f5bd3', label: null },
+  loop: { name: 'To-do lists & notifications', color: '#0f8a7a', label: null },
+  input: { name: 'Input side', color: '#a07a00', label: null },
 }
 
 export const NODES: MapNode[] = [
@@ -39,15 +39,15 @@ export const NODES: MapNode[] = [
     id: 'core',
     cluster: 'core',
     x: 600,
-    y: 420,
+    y: 380,
     title: 'Fire and forget: launch every task and leave',
     body: 'Every task should be easy to start and safe to walk away from. I come back only when something needs a human.',
   },
   {
     id: 'one-scope',
     cluster: 'scope',
-    x: 270,
-    y: 290,
+    x: 210,
+    y: 438,
     title: 'One scope, one stream: singletask with a quick verdict',
     body: 'Working memory holds a handful of things. I can run two streams of thought in parallel for a while, but it breaks down and it is tiring. The same rule applies to AI sessions, where append-only chat tangles topics and gets expensive, and to people. When a distraction arrives, I make a quick call: switch at a stopping point, note it as its own task, or drop it. Never a second stream.',
     quote: 'Always be thinking in one stream of consciousness. When something new comes in, make a quick verdict. The option should not be to start a parallel stream of thought.',
@@ -56,24 +56,24 @@ export const NODES: MapNode[] = [
   {
     id: 'fork',
     cluster: 'scope',
-    x: 190,
-    y: 120,
+    x: 287,
+    y: 218,
     title: 'Fork a session, carry its context',
     body: 'One scope per session only works if starting a session is cheap. A session should be able to spin off another one and hand over its context, so a side idea becomes its own task instead of a tangent.',
   },
   {
     id: 'split',
     cluster: 'scope',
-    x: 430,
-    y: 95,
+    x: 600,
+    y: 120,
     title: 'Split a grown ticket into focused sessions',
     body: 'When a ticket grows too big, I split it: one ticket and one session per topic. The original becomes a thin card that points at the others.',
   },
   {
     id: 'todo',
     cluster: 'loop',
-    x: 860,
-    y: 240,
+    x: 913,
+    y: 218,
     title: 'A short to-do list that updates itself',
     body: 'Each session has one Notion card, and that card is where I look instead of the chat. Markers show who can move each step: 🙋 needs me, ⏳ running on its own, 💡 an idea the agent had that I have not approved. I tried Claude Docs, artifacts and Slack for this before landing on Notion checklists.',
     link: { href: '/blog/the-ticket-is-the-interface', text: 'The Ticket Is the Interface' },
@@ -81,8 +81,8 @@ export const NODES: MapNode[] = [
   {
     id: 'slack',
     cluster: 'loop',
-    x: 860,
-    y: 520,
+    x: 990,
+    y: 438,
     title: 'One Slack thread per session',
     body: 'Each session keeps one Slack message up to date with its summary. Silence means it is still running; a mention means it needs me. This is what finally stopped me hovering over agents.',
     link: { href: '/blog/the-cost-of-waiting-on-agents', text: 'The Cost of Waiting on Agents' },
@@ -90,16 +90,16 @@ export const NODES: MapNode[] = [
   {
     id: 'watch',
     cluster: 'loop',
-    x: 1030,
-    y: 660,
+    x: 773,
+    y: 614,
     title: 'Cheap watch: zero tokens until something changes',
     body: 'After a PR opens, a small background script watches it for free. It wakes the agent only on a review comment, a failing check or a merge conflict, and the agent fixes it. Opening a PR and walking away is the most literal version of fire and forget.',
   },
   {
     id: 'ramble',
     cluster: 'input',
-    x: 160,
-    y: 490,
+    x: 427,
+    y: 614,
     title: "Ramble, don't prompt-engineer",
     body: 'I start sessions by rambling, out loud or in a free-write. It gives the model my full context. Polishing a prompt to save tokens is not worth the time: ramble wide, then split what comes out into scopes.',
   },

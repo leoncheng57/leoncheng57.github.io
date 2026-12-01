@@ -304,16 +304,6 @@ export default function FireAndForgetMap({
           })}
         </div>
 
-        <details className={styles.legend}>
-          <summary>Legend</summary>
-          <ul>
-            {Object.entries(CLUSTERS).map(([id, c]) => (
-              <li key={id} style={{ '--k': c.color } as CSSProperties}>
-                {c.name}
-              </li>
-            ))}
-          </ul>
-        </details>
 
         <div className={styles.controls} aria-label="Map controls">
           <button type="button" aria-label="Zoom in" onClick={() => zoomCenter(1.25)}>

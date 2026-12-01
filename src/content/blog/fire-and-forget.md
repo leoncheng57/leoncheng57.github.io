@@ -16,7 +16,7 @@ AI agents made it easy to have five things going at once, and I took that as a r
 
 This post is a map, not a straight line. The ideas lean on each other, so there is no single right order.
 
-- **Boxes are ideas.** Tap one to read it. Colours group related ideas; the legend is in the map's corner.
+- **Boxes are ideas.** Tap one to read it. Colours group related ideas; each box names its group at the top.
 - **Lines are connections.** Tap a box to see the ideas it links to.
 - **Move around** by dragging, pinching, or using + and −. You can drag boxes too; Reset puts them back.
 - **The sketch below the map** is the core rule in one picture.
