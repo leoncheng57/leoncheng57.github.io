@@ -38,8 +38,6 @@ Working memory holds a handful of things. I can run two streams of thought in pa
 
 > Always be thinking in one stream of consciousness. When something new comes in, make a quick verdict. The option should not be to start a parallel stream of thought.
 
-Related: [Singletasking, by Devora Zack](https://www.amazon.com/dp/162656261X)
-
 ### Fork a session, carry its context
 
 One scope per session only works if starting a session is cheap. A session should be able to spin off another one and hand over its context, so a side idea becomes its own task instead of a tangent.

@@ -51,7 +51,6 @@ export const NODES: MapNode[] = [
     title: 'One scope, one stream: singletask with a quick verdict',
     body: 'Working memory holds a handful of things. I can run two streams of thought in parallel for a while, but it breaks down and it is tiring. The same rule applies to AI sessions, where append-only chat tangles topics and gets expensive, and to people. When a distraction arrives, I make a quick call: switch at a stopping point, note it as its own task, or drop it. Never a second stream.',
     quote: 'Always be thinking in one stream of consciousness. When something new comes in, make a quick verdict. The option should not be to start a parallel stream of thought.',
-    link: { href: 'https://www.amazon.com/dp/162656261X', text: 'Singletasking, by Devora Zack' },
   },
   {
     id: 'fork',

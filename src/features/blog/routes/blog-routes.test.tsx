@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, useLocation } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import App from '../../../App'
+import { getBlogFeed } from '../feed'
 
 function LocationProbe() {
   const { pathname, search, hash } = useLocation()
@@ -42,21 +43,16 @@ describe('blog routes', () => {
     expect(screen.getByRole('img', { name: 'LC Logo' })).toBeInTheDocument()
     expect(screen.getAllByRole('img', { name: 'LC Logo' })).toHaveLength(1)
     expect(screen.queryByRole('link', { name: 'Read the blog' })).not.toBeInTheDocument()
-    expect(
-      screen.getByRole('link', {
-        name: /The Cost of Waiting on Agents/i,
+    // The home page lists the six newest feed entries; check against the feed
+    // itself so a new post does not break this test.
+    getBlogFeed()
+      .slice(0, 6)
+      .forEach((entry) => {
+        const link = screen
+          .getAllByRole('link', { name: entry.title })
+          .find((el) => el.getAttribute('href') === entry.href)
+        expect(link).toBeDefined()
       })
-    ).toHaveAttribute('href', '/blog/the-cost-of-waiting-on-agents')
-    expect(
-      screen.getByRole('link', {
-        name: /Building Hedwig: From One AI Workflow to an Internal Platform/i,
-      })
-    ).toHaveAttribute('href', '/blog/building-hedwig-ai-tooling-hub')
-    expect(
-      screen.getByRole('link', {
-        name: /Agent Skills/i,
-      })
-    ).toHaveAttribute('href', 'https://leoncheng.dev/agent-skills/')
   })
 
   it('renders the blog index route', () => {
