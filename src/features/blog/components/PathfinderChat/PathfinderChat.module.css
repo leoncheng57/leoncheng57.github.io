@@ -1,0 +1,292 @@
+/*
+ * Styles for the pathfinder chat + circle figure and the flow channel
+ * sketch. Literal colours, like the other embedded blog widgets.
+ */
+
+.figure {
+  margin: 1.5rem 0;
+  border: 1px solid #d0d7de;
+  border-radius: 12px;
+  background: #fafafa;
+  padding: 1rem;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: #1a1a1a;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 240px);
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 640px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .circle {
+    order: -1;
+    max-width: 220px;
+    justify-self: center;
+  }
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.log {
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem;
+  height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.bubble {
+  max-width: 88%;
+  border-radius: 12px;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.bubbleAi {
+  align-self: flex-start;
+  background: #ffffff;
+  border: 1px solid #d0d7de;
+}
+
+.bubbleYou {
+  align-self: flex-end;
+  background: #24283b;
+  color: #ffffff;
+}
+
+.bubbleLeap {
+  border-color: #c2410c;
+  background: #fff1e8;
+}
+
+.speaker {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin-bottom: 0.15rem;
+}
+
+.thinking {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8b949e;
+  animation: blink 1.2s infinite ease-in-out;
+}
+
+.dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dots span {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+.gapNote {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: #57606a;
+}
+
+.empty {
+  color: #57606a;
+  font-size: 0.85rem;
+  margin: auto;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.controls button {
+  border: 1px solid #b0b0b0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #333333;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.4rem 0.7rem;
+  cursor: pointer;
+}
+
+.controls button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.controls .leapButton {
+  border-color: #c2410c;
+  color: #c2410c;
+  margin-left: auto;
+}
+
+.circle {
+  width: 100%;
+  height: auto;
+}
+
+.pit {
+  fill: #fde8dc;
+}
+
+.horizon {
+  fill: none;
+  stroke: #e7b9a0;
+  stroke-dasharray: 3 4;
+}
+
+.edge {
+  fill: #fde68a;
+  transition: r 0.5s ease;
+}
+
+.known {
+  fill: #bfdbfe;
+  transition: r 0.5s ease;
+}
+
+.ringLine {
+  fill: none;
+  stroke: #93c5fd;
+  stroke-width: 1;
+}
+
+.zoneLabel {
+  font-size: 11px;
+  fill: #9a3412;
+  font-weight: 600;
+}
+
+.centerLabel {
+  font-size: 11px;
+  font-weight: 700;
+  fill: #1e3a8a;
+  text-anchor: middle;
+}
+
+.edgeLabel {
+  font-size: 10px;
+  fill: #854d0e;
+  text-anchor: middle;
+}
+
+.leapMarker line {
+  stroke: #c2410c;
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+.leapMarker circle {
+  fill: #c2410c;
+}
+
+.caption {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  color: #57606a;
+  text-align: center;
+}
+
+.sketchFigure {
+  margin: 1.5rem auto;
+  max-width: 420px;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+.sketch {
+  width: 100%;
+  height: auto;
+}
+
+.zoneAnxiety {
+  fill: #fde8dc;
+}
+
+.zoneFlow {
+  fill: #fde68a;
+}
+
+.zoneBoredom {
+  fill: #e5e7eb;
+}
+
+.stairs {
+  fill: none;
+  stroke: #1e3a8a;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.axis {
+  stroke: #1a1a1a;
+  stroke-width: 1.5;
+}
+
+.axisLabel {
+  font-size: 12px;
+  fill: #1a1a1a;
+  text-anchor: middle;
+}
+
+.zoneText {
+  font-size: 12px;
+  font-weight: 600;
+  fill: #3f3f46;
+}
