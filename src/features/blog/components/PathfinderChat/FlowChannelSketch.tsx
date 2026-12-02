@@ -6,7 +6,7 @@ export interface FlowChannelSketchProps {
 }
 
 /**
- * Static redraw of the flow channel idea (after Csikszentmihalyi): skill on
+ * Static sketch of the flow channel idea: skill on
  * the x-axis, challenge on the y-axis. A diagonal band is flow, above it is
  * anxiety (the pit), below it is boredom. Small steps climb the band.
  *
@@ -58,8 +58,7 @@ export default function FlowChannelSketch({
         </text>
       </svg>
       <figcaption className={styles.caption}>
-        Redrawn after Csikszentmihalyi&apos;s flow channel. Each small step up keeps you in the
-        band.
+        The flow channel. Each small step up keeps you in the band.
       </figcaption>
     </figure>
   )
