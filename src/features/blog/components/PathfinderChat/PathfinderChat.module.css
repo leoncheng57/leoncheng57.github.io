@@ -1,0 +1,414 @@
+/*
+ * Styles for the pathfinder chat + circle figure and the flow channel
+ * sketch. Literal colours, like the other embedded blog widgets.
+ */
+
+.figure {
+  margin: 1.5rem 0;
+  border: 1px solid #d8dee4;
+  border-radius: 14px;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(20, 24, 40, 0.08);
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: #1a1a1a;
+}
+
+/* Window bar: title, topic, step progress. */
+
+.windowBar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.9rem;
+  background: #24283b;
+  color: #ffffff;
+  font-size: 0.82rem;
+}
+
+.windowTitle {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.windowTopic {
+  opacity: 0.7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.progress {
+  display: inline-flex;
+  gap: 5px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.progressDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  transition: background 0.2s ease;
+}
+
+.progressDotOn {
+  background: #fcd34d;
+}
+
+/* Body: chat log beside the circle. */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.75rem 0.9rem 0.25rem;
+  background: #f6f8fa;
+}
+
+@media (max-width: 640px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .circleWrap {
+    order: -1;
+  }
+
+  .circleWrap .circle {
+    max-width: 150px;
+  }
+}
+
+.log {
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem 0.1rem;
+  height: 270px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  scroll-behavior: smooth;
+}
+
+.bubble {
+  max-width: 86%;
+  border-radius: 14px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  animation: pop 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.bubbleAi {
+  align-self: flex-start;
+  background: #ffffff;
+  border: 1px solid #d8dee4;
+  border-bottom-left-radius: 4px;
+}
+
+.bubbleYou {
+  align-self: flex-end;
+  background: #3b5bdb;
+  color: #ffffff;
+  font-weight: 600;
+  border-bottom-right-radius: 4px;
+}
+
+.bubblePivot {
+  background: #7048e8;
+}
+
+.pivotTag {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin-bottom: 0.1rem;
+}
+
+.typing {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.dots {
+  display: inline-flex;
+  gap: 4px;
+  padding: 0.2rem 0;
+}
+
+.dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8b949e;
+  animation: blink 1s infinite ease-in-out;
+}
+
+.dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes blink {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.gapNote {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: #b45309;
+}
+
+/* Circle of what you know. */
+
+.circleWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.circle {
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+}
+
+.horizon {
+  fill: #fff1e6;
+  stroke: #f3b88f;
+  stroke-dasharray: 3 4;
+}
+
+.grow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: grow 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+
+@keyframes grow {
+  from {
+    transform: scale(0.82);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.edge {
+  fill: #ffe066;
+}
+
+.known {
+  fill: #91a7ff;
+}
+
+.ringLine {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-width: 1;
+}
+
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 0.75rem;
+  font-size: 0.74rem;
+  color: #57606a;
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.swatchKnown {
+  background: #91a7ff;
+}
+
+.swatchEdge {
+  background: #ffe066;
+}
+
+.swatchPit {
+  background: #fff1e6;
+  border: 1px dashed #f3b88f;
+}
+
+/* Controls row. */
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.9rem 0.75rem;
+  background: #f6f8fa;
+  border-top: 1px solid #e6eaef;
+}
+
+.iconButton {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #d0d7de;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #24283b;
+  font-size: 0.78rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    transform 0.1s ease,
+    background 0.15s ease;
+}
+
+.iconButton:hover:not(:disabled) {
+  background: #eef2ff;
+}
+
+.iconButton:active:not(:disabled) {
+  transform: scale(0.92);
+}
+
+.iconButton:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.playButton {
+  width: 40px;
+  height: 40px;
+  background: #24283b;
+  border-color: #24283b;
+  color: #ffffff;
+  font-size: 0.9rem;
+}
+
+.playButton:hover:not(:disabled) {
+  background: #3b5bdb;
+}
+
+.caption {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.8rem;
+  color: #57606a;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .caption {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble,
+  .grow,
+  .dots span {
+    animation: none;
+  }
+}
+
+/* Flow channel sketch. */
+
+.sketchFigure {
+  margin: 1.5rem auto;
+  max-width: 420px;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+.sketchFigure .caption {
+  display: block;
+  margin-top: 0.5rem;
+}
+
+.sketch {
+  width: 100%;
+  height: auto;
+}
+
+.zoneAnxiety {
+  fill: #fde8dc;
+}
+
+.zoneFlow {
+  fill: #fde68a;
+}
+
+.zoneBoredom {
+  fill: #e5e7eb;
+}
+
+.stairs {
+  fill: none;
+  stroke: #1e3a8a;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.axis {
+  stroke: #1a1a1a;
+  stroke-width: 1.5;
+}
+
+.axisLabel {
+  font-size: 12px;
+  fill: #1a1a1a;
+  text-anchor: middle;
+}
+
+.zoneText {
+  font-size: 12px;
+  font-weight: 600;
+  fill: #3f3f46;
+}
