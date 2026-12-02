@@ -88,12 +88,4 @@ export const CHAT_SCRIPT: ChatMessage[] = [
   },
 ]
 
-/** The too-far reply shown when the reader presses "Leap". */
-export const LEAP_MESSAGE: ChatMessage = {
-  id: 'leap',
-  from: 'ai',
-  ring: 0,
-  text: "Let's start with the Raft consensus paper and prove the steering queue is linearizable.",
-}
-
 export const TOTAL_RINGS = 5

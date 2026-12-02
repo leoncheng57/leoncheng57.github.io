@@ -148,12 +148,6 @@
   margin-bottom: 0.1rem;
 }
 
-.bubbleLeap {
-  border-color: #e8590c;
-  background: #fff4e6;
-  color: #9a3412;
-}
-
 .typing {
   display: flex;
   flex-direction: column;
@@ -249,16 +243,6 @@
   fill: none;
   stroke: rgba(255, 255, 255, 0.6);
   stroke-width: 1;
-}
-
-.leapMarker line {
-  stroke: #e8590c;
-  stroke-width: 2;
-  stroke-dasharray: 4 3;
-}
-
-.leapMarker circle {
-  fill: #e8590c;
 }
 
 .legend {
@@ -358,38 +342,9 @@
   text-align: center;
 }
 
-.leapButton {
-  border: 1px solid #e8590c;
-  border-radius: 999px;
-  background: #ffffff;
-  color: #e8590c;
-  font-size: 0.82rem;
-  font-weight: 700;
-  padding: 0.4rem 0.85rem;
-  cursor: pointer;
-  transition: transform 0.1s ease;
-}
-
-.leapButton:hover:not(:disabled) {
-  background: #fff4e6;
-}
-
-.leapButton:active:not(:disabled) {
-  transform: scale(0.95);
-}
-
-.leapButton:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
 @media (max-width: 640px) {
   .caption {
     display: none;
-  }
-
-  .leapButton {
-    margin-left: auto;
   }
 }
 

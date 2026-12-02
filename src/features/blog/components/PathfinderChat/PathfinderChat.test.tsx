@@ -46,16 +46,6 @@ describe('PathfinderChat', () => {
     expect(screen.getByText('↪ pivot')).toBeInTheDocument()
   })
 
-  it('leaps into the pit with a too-far reply', async () => {
-    const user = userEvent.setup()
-    render(<PathfinderChat />)
-
-    await user.click(screen.getByRole('button', { name: 'Leap ⤴' }))
-    expect(screen.getByText(/Raft consensus paper/)).toBeInTheDocument()
-    expect(screen.getByText(/Too far: it lands in the pit/)).toBeInTheDocument()
-    expect(screen.getByRole('img', { name: /a leap into the pit/ })).toBeInTheDocument()
-  })
-
   it('ends on the done message with a replay button', async () => {
     const user = userEvent.setup()
     render(<PathfinderChat />)

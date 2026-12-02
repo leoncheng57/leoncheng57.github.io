@@ -20,7 +20,7 @@ Picture what you know as a circle. Inside is the familiar stuff: comfortable, a 
 
 Learning happens at the edge. When you study something in that thin ring, it hooks onto what you already know, it lands, and the circle grows by one ring. Then there is a new edge, and you do it again.
 
-The figure below plays a made-up pathfinding chat: an engineer who knows ordinary web APIs working out how to build message steering, where you can send an AI agent a message while it is still working and it picks the message up. Watch the circle grow one ring each time a step lands, and notice the two purple messages where the learner steers the chat instead of picking an answer. Press **Leap** to see what happens when the next step is too far.
+The figure below plays a made-up pathfinding chat: an engineer who knows ordinary web APIs working out how to build message steering, where you can send an AI agent a message while it is still working and it picks the message up. Watch the circle grow one ring each time a step lands, and notice the two purple messages where the learner steers the chat instead of picking an answer.
 
 ![A simulated pathfinder chat: each step that lands grows the circle of what you know by one ring.](component:pathfinder-chat)
 
